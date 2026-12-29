@@ -29,21 +29,16 @@ def convert_to_float(value):
 
 
 def fetch_bitcoin_cost(numberBitcoin):
-    try:
-        priceBitcointUSD = float(fetch_bitcoin_price())
-        totalCost = numberBitcoin * priceBitcointUSD
-        return f"${totalCost:,.4f}"
-    except Exception as e:
-        sys.exit(e)
+    priceBitcoinUSD = float(fetch_bitcoin_price())
+    totalCost = numberBitcoin * priceBitcoinUSD
+    return f"${totalCost:,.4f}"
 
 def fetch_bitcoin_price():
     try:
         response = requests.get(baseApi, timeout=10)
-
-        if response.status_code == 200:
-            return response.json()['data']['priceUsd']
+        return response.json()["data"]["priceUsd"]
     except requests.RequestException as e:
-        sys.exit("Error fetching Bitcoin price:", e)
+        sys.exit(f"Error fetching Bitcoin price: {e}")
 
 if __name__ == "__main__":
     main()
