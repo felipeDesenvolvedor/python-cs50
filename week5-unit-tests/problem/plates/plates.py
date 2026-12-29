@@ -1,10 +1,15 @@
 import re
+import sys
 
 def main():
     is_valid(input("Plate: "))
 
 
 def is_valid(plate):
+
+    if len(plate) == 0:
+        sys.exit(1)
+
     if is_valid_format(plate):
         print("Valid")
         return True
