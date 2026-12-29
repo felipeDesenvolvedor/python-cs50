@@ -1,20 +1,16 @@
 def main():
-    print(convert(input("What time is it? ")))
+    time = convert(input("What time is it? "))
+
+    if 7 <= time <= 8:
+        print("breakfast time")
+    elif 12 <= time <= 13:
+        print("lunch time")
+    elif 18 <= time <= 19:
+        print("dinner time")
 
 def convert(time):
     hour, minutes = time.strip().split(":")
-
-    if(int(minutes) >= 60):
-        raise ValueError("Invalid minutes")
-
-    if int(hour) == 7 and int(minutes) >= 0 and int(minutes) <= 59 or int(hour) == 8:
-        return "breakfast time"
-    
-    if int(hour) == 12 and int(minutes) >= 0 and int(minutes) <= 59 or int(hour) == 13:
-        return "lunch time"
-    
-    if int(hour) == 18 and int(minutes) >= 0 and int(minutes) <= 59 or int(hour) == 19:
-        return "dinner time"
+    return int(hour) + int(minutes) / 60
 
 if __name__ == "__main__":
     main()
